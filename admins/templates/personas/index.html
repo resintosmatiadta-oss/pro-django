@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index de personas</title>
+</head>
+<body>
+    <h3>Hola personas</h3>
+    <hr>
+    Usted es {{ nombre }} y tiene {{ edad }} años<br>
+    <table border="1" align="center" width="90%">
+        <tr>
+            <th>Nro</th>
+            <th>Nombres</th>
+            <th>C.I.</th>
+            <th>Email</th>
+            <th>Opciones</th>
+        </tr>
+        {% for p in personas %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.apellidos }} {{ p.nombres }}</td>
+            <td>{{ p.ci }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>
+                <a href="{% url 'detalle_persona' p.id %}">Mostrar</a> | 
+                Editar | 
+                Eliminar
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="nuevapersona">Nueva persona</a>
+   
+</body>
